@@ -1,7 +1,7 @@
 //
 //  ContentView.swift
 //  Photobase phase 1:
-// add photos and delete in a vstack list
+//  add photos and delete in a vstack list
 //
 //  Created by Rahul on 10/11/26.
 //
