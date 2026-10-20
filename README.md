@@ -28,9 +28,19 @@ Photobase app provides selective addition of photos from the user's iPhone photo
 
 ## Wireframes:
 1. Home page
+<img width="322" height="659" alt="Home-page" src="https://github.com/user-attachments/assets/9d1bac4a-0f2a-46f5-9325-898335d0835a" />
+   
 2. Settings page (To add custom pre-canned text)
+<img width="334" height="664" alt="Settings-page" src="https://github.com/user-attachments/assets/078c642c-a382-4e36-954a-854e4a0a11c5" />
+
 3. Add custom text to photo
+<img width="336" height="654" alt="AddingNewText-page" src="https://github.com/user-attachments/assets/bd360189-fc7d-4537-a8a5-71debe5a0a1c" />
+
 4. Search Photos based on Custom Text
+<img width="320" height="652" alt="Search-page" src="https://github.com/user-attachments/assets/f9e22701-b4e9-4398-be66-e06ba766b0c5" />
+
 5. Edit custom text associated with a photo
+<img width="330" height="659" alt="AddCustomText-page" src="https://github.com/user-attachments/assets/a135e41f-a094-4995-8836-f4375dfb2701" />
+
    
 
