@@ -42,5 +42,7 @@ Photobase app provides selective addition of photos from the user's iPhone photo
 5. Edit custom text associated with a photo
 <img width="330" height="659" alt="AddCustomText-page" src="https://github.com/user-attachments/assets/a135e41f-a094-4995-8836-f4375dfb2701" />
 
-   
+6. Remove Photo from Photobase library
+<img width="330" height="659" alt="RemovePhotoFromPhotoapp" src="https://github.com/user-attachments/assets/28e4392e-c6f1-493c-9345-3c250b771a09" />
+
 
