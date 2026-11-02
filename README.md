@@ -42,5 +42,26 @@ Photobase app provides selective addition of photos from the user's iPhone photo
 5. Edit custom text associated with a photo
 <img width="330" height="659" alt="AddCustomText-page" src="https://github.com/user-attachments/assets/a135e41f-a094-4995-8836-f4375dfb2701" />
 
-   
+## Architectural Principles
+The IOS app should follow the clear separation of concerns principles, separating code into clear modules. Model View Controller (MVC) design with the delegation pattern is a popular approach in Swift applications and will be used.
+
+### Use of optionals: 
+All User input will be checked using the Swift optional mechanism, which will help prevent runtime errors and catch them at compile time. Wherever appropriate, optional containers will be unwrapped using either "If let", "Guard let", or "switch case" statements. 
+
+### Error handling:
+Use of an enum to create application-specific errors will be utilized. Functions will throw custom errors, which will be caught and checked in the calling modules.
+
+### Use of struct:
+Wherever possible, code will use structs over classes to avoid concurrency errors in Swift code.
+
+### Data Model and Unit Test:
+All application data will be in a model with necessary functions to operate on the data. All model data functions will incorporate unit test cases. There will be more than one unit test case for a function to test different flow/path inside the function.
+
+### Model and View reuse: 
+Care will be taken to ensure that Model and View code will never communicate with each other to maximize reuse for both model and view.
+
+### View controller design:
+The View Controller will hold direct references to both Model and View. However, the View has the ability to indirectly talk to the View Controller using delegation or a target action call. When using the delegation pattern, the controller will implement multiple delegate protocols. The view will hold a delegate property to notify the controller of various actions.
+
+
 
