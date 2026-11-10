@@ -10,97 +10,83 @@ import SwiftUI
 
 struct SettingsView: View {
     
-    // persistent storage for presets
-    // @AppStorage stores information in Apple's UserDefaults
-    // storage key is "photoTextPresetsJSON"
-    // @AppStorage store a String containing JSON.
-    // An array of strings is serialized into a JSON
-    @AppStorage("photoTextPresetsJSON")
-    
-    
-    // Intialize default values
-    private var presetsJSON =
-        "[\"None\",\"Vacation Photo\",\"Grocery List\",\"Games\"]"
+    /**
+     SettingsView doesn't know:
+         - How JSON is encoded.
+         - How JSON is decoded.
+         - How UserDefaults works.
+         - How duplicate presets are checked.
+         - How presets are saved.
+     All of that responsibility belongs to PhotoTextPresetModel.
+     */
 
-    
-    // this stores new preset which the user types
-    // temporary state owned by the swiftUI
+    // Model owns the preset data
+    // The model manages the array of preset strings.
+    @State private var presetModel = PhotoTextPresetModel()
+
+    // Temporary user input
+    // This property stores what the user types into the TextField.
     @State private var newPreset = ""
 
-    // It is a Computed Property which returns a swift array of presets
-    private var presets: [String] {
-        guard let data = presetsJSON.data(using: .utf8),
-              let values = try? JSONDecoder().decode(
-                  [String].self,
-                  from: data
-              ) else {
-            return ["None", "Vacation Photo", "Grocery List", "Games"]
-        }
+    // MARK: - Add Preset
 
-        return values
-    }
-
-    // It takes a swift array and converts it into JSON
-    private func savePresets(_ values: [String]) {
-        guard let data = try? JSONEncoder().encode(values),
-              let json = String(data: data, encoding: .utf8) else {
-            return
-        }
-
-        presetsJSON = json
-    }
-
-    // This function adds a new preset
-    // it reads the user's input text, removes spaces and newline characters
-    // from the beginning and end.
+    // addPreset is responsible for taking the user's input and asking the model to add it.
+    // We are passing newPreset as an argument.
+    // The SettingsView function delegates the actual data management to the model.
+    
+    /**
+     The model:
+         1. Removes leading and trailing whitespace.
+         2. Checks whether the string is empty.
+         3. Checks whether it already exists.
+         4. Adds it to the array.
+         5. Saves the updated array to UserDefaults.
+     */
+    
     private func addPreset() {
-        let value = newPreset.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        )
-        // If the string is empty, the function exits.
-        guard !value.isEmpty else { return }
 
-        //Check for duplicates
-        let alreadyExists = presets.contains {
-            $0.localizedCaseInsensitiveCompare(value) == .orderedSame
-        }
-
-        // If it is a dupilicate the function exits
-        guard !alreadyExists else { return }
-
-        // Do array concatentation and call savePresets()
-        savePresets(presets + [value])
-        
-        // After adding the preset, clear the input field.
-        // Because newPreset is @State, SwiftUI updates the text field automatically.
+        // Because newPreset is @State, SwiftUI updates the TextField automatically.
+        presetModel.addPreset(newPreset)
+        // After adding the preset, we clear the input field.
         newPreset = ""
     }
 
-    // User interface for the body of the settings view
-    // It orginizes control into sections
+    // MARK: - View
+
     var body: some View {
+    
+        // Creates a form container.
+        // A Form organizes controls into sections, typically used for settings screens.
         Form {
+
+            // Creates a section with the heading:
             Section("Add Preset") {
+
                 HStack {
+
                     TextField(
                         "Enter preset name",
                         text: $newPreset
                     )
+                    // Register an action that executes when the user submits the
+                    // TextField, typically by pressing Return on the keyboard.
                     .onSubmit {
-                        // When the user press return on the keyboard
-                        // addPreset() executes.
                         addPreset()
                     }
 
-                    // Plus button
-                    // This creates a button containing a plus-circle icon.
-                    // When clicked, it executes: addPreset()
+                    // Execute addPreset function when plus button is clicked
                     Button(action: addPreset) {
+
                         Image(systemName: "plus.circle.fill")
                             .font(.title2)
                     }
-                    // This disables the plus button when the text field is empty
-                    // or contains only whitespace.
+                    
+                    // Removes whitespace and newline characters from the beginning and end of
+                    // the string.
+                    
+                    // Checks whether the resulting string is empty.
+                    // Disables the button when the condition is true.
+                    // This prevents users from adding an empty preset.
                     .disabled(
                         newPreset.trimmingCharacters(
                             in: .whitespacesAndNewlines
@@ -108,33 +94,44 @@ struct SettingsView: View {
                     )
                 }
             }
-
-            // This displays all your saved presets.
+            
+            // Creates another section in the form.
+            // Its heading is: Available Presets
             Section("Available Presets") {
-                ForEach(presets, id: \.self) { preset in
+
+                ForEach(
+                    presetModel.presets,
+                    id: \.self
+                ) { preset in
+
                     Text(preset)
                 }
-                // It allows users to delete presets from the list.
+                
+                // This attaches a deletion action to the ForEach rows.
+                
+                // When the user enters Edit mode and deletes rows, SwiftUI provides an
+                // IndexSet containing the positions of the rows being deleted.
                 .onDelete { offsets in
-                    let updated = presets.enumerated()
-                        .filter { !offsets.contains($0.offset) }
-                        .map(\.element)
 
-                    savePresets(updated)
+                    // Remove the selected elements from the array.
+                    // Save the updated array to UserDefaults.
+                    // Another example of delegating data management to the model
+                    presetModel.deletePresets(at: offsets)
                 }
             }
         }
         
         // Sets the navigation bar title to Settings.
-        
+        // ContentView presents SettingsView inside a NavigationStack.
         .navigationTitle("Settings")
-        
-        // Adds an Edit button to the top-right corner.
-        // When the user taps Edit, SwiftUI enters list editing mode.
-        // This allows users to delete rows using the deletion behavior you implemented
-        // with .onDelete.
+        // Adds toolbar items to the navigation bar.
         .toolbar {
+
             ToolbarItem(placement: .topBarTrailing) {
+                // Creates Apple's built-in Edit button.
+                // When tapped, it activates list editing mode.
+                // This allows the user to delete presets using the .onDelete modifier.
+
                 EditButton()
             }
         }

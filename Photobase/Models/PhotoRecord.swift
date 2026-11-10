@@ -7,6 +7,8 @@
 import Foundation
 import SwiftData
 
+// refactor PhotoRecord as struct not a class
+
 @Model
 final class PhotoRecord {
     var id: UUID

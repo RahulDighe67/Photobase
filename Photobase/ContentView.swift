@@ -40,17 +40,9 @@ struct ContentView: View {
     @State private var importError: String?
 
     private var presets: [String] {
-        guard let data = presetsJSON.data(using: .utf8),
-              let values = try? JSONDecoder().decode(
-                  [String].self,
-                  from: data
-              ) else {
-            return ["None", "Vacation Photo", "Grocery List", "Games"]
-        }
-
-        return values
+        PhotoTextPresetModel.decodePresets(from: presetsJSON)
     }
-
+    
     private var filteredPhotos: [PhotoRecord] {
         guard !searchText.isEmpty else {
             return photos
