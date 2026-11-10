@@ -14,6 +14,7 @@ struct PhotobaseApp: App {
         WindowGroup {
             ContentView()
         }
+        // Initializes SwiftData storage for your PhotoRecord model (photos, custom text, dates, etc.).
         .modelContainer(for: PhotoRecord.self)
     }
 }

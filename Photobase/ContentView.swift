@@ -19,7 +19,14 @@ struct ContentView: View {
     @Query(sort: \PhotoRecord.dateAdded, order: .reverse)
     private var photos: [PhotoRecord]
 
+    // persistent storage for presets
+    // @AppStorage stores information in Apple's UserDefaults
+    // storage key is "photoTextPresetsJSON"
+    // @AppStorage store a String containing JSON.
+    // An array of strings is serialized into a JSON
     @AppStorage("photoTextPresetsJSON")
+    
+    // Intialize default values
     private var presetsJSON =
         "[\"None\",\"Vacation Photo\",\"Grocery List\",\"Games\"]"
 
