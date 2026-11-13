@@ -35,10 +35,10 @@ struct ContentView: View {
 
     @State private var showingSettings = false
     @State private var editingPhoto: PhotoRecord?
-    @State private var editedText = ""
+   // @State private var editedText = ""
 
     @State private var viewingPhoto: PhotoRecord?
-    @State private var showingFullScreenPhoto = false
+    //@State private var showingFullScreenPhoto = false
 
     @State private var selectionMode = false
     @State private var selectedForDeletion: Set<UUID> = []
@@ -81,7 +81,16 @@ struct ContentView: View {
                 }
 
                 ForEach(filteredPhotos) { photo in
-                    photoRow(photo)
+                    //photoRow(photo)
+                    PhotoRowView(
+                           photo: photo,
+                           selectionMode: selectionMode,
+                           isSelected: selectedForDeletion.contains(photo.id),
+                           onViewFullScreen: { viewingPhoto = photo },
+                           onEditText: { editingPhoto = photo },
+                           onToggleSelection: { toggleDeletionSelection(photo) },
+                           onDelete: { deletePhoto(photo) }
+                       )
                 }
             }
             .navigationTitle("Photobase")
@@ -145,88 +154,16 @@ struct ContentView: View {
                 }
             }
             .sheet(item: $editingPhoto) { photo in
-                NavigationStack {
-                    Form {
-                        Section("Choose a Preset") {
-                            Picker(
-                                "Photo Text",
-                                selection: $editedText
-                            ) {
-                                ForEach(presetModel.presets, id: \.self) { preset in
-                                    Text(preset).tag(preset)
-                                }
-                            }
-
-                            TextField(
-                                "Or enter custom text",
-                                text: $editedText,
-                                axis: .vertical
-                            )
-                        }
-                    }
-                    .navigationTitle("Edit Photo Text")
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") {
-                                editingPhoto = nil
-                            }
-                        }
-
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Save") {
-                                photo.customText = editedText
-
-                                do {
-                                    try modelContext.save()
-                                    editingPhoto = nil
-                                } catch {
-                                    importError =
-                                        "Could not save photo text: \(error.localizedDescription)"
-                                }
-                            }
-                        }
-                    }
-                }
+                EditPhotoTextView(
+                    photo: photo,
+                    presets: presetModel.presets,
+                    importError: $importError
+                )
             }
-            .fullScreenCover(isPresented: $showingFullScreenPhoto) {
-                if let photo = viewingPhoto,
-                   let image = UIImage(data: photo.imageData) {
-                    ZStack(alignment: .topTrailing) {
-                        Color.black
-                            .ignoresSafeArea()
-
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(
-                                maxWidth: .infinity,
-                                maxHeight: .infinity
-                            )
-
-                        Button {
-                            showingFullScreenPhoto = false
-                            viewingPhoto = nil
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 32))
-                                .foregroundStyle(.white)
-                                .padding()
-                        }
-                        .accessibilityLabel("Close photo")
-                    }
-                    .preferredColorScheme(.dark)
-                } else {
-                    ZStack {
-                        Color.black.ignoresSafeArea()
-
-                        Button("Close") {
-                            showingFullScreenPhoto = false
-                            viewingPhoto = nil
-                        }
-                        .foregroundStyle(.white)
-                    }
-                }
+            .fullScreenCover(item: $viewingPhoto) { photo in
+                FullScreenPhotoView(photo: photo)
             }
+
             .alert(
                 "Photobase",
                 isPresented: Binding(
@@ -243,125 +180,22 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - Photo Row
-
-    private func photoRow(_ photo: PhotoRecord) -> some View {
-        HStack(spacing: 12) {
-            // Tap the thumbnail to open the full-screen viewer.
-            Button {
-                viewingPhoto = photo
-                showingFullScreenPhoto = true
-            } label: {
-                Group {
-                    if let image = UIImage(data: photo.imageData) {
-                        Image(uiImage: image)
-                            .resizable()
-                            .scaledToFill()
-                    } else {
-                        RoundedRectangle(cornerRadius: 8)
-                            .fill(.gray.opacity(0.2))
-                            .overlay {
-                                Image(systemName: "photo")
-                                    .font(.largeTitle)
-                                    .foregroundStyle(.secondary)
-                            }
-                    }
-                }
-                .frame(width: 100, height: 100)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("View photo full screen")
-
-            // Custom text and pencil edit button.
-            VStack(alignment: .leading, spacing: 8) {
-                Text(photo.customText)
-                    .font(.headline)
-                    .lineLimit(3)
-
-                Text(photo.dateAdded, style: .date)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Button {
-                editedText = photo.customText
-                editingPhoto = photo
-            } label: {
-                Image(systemName: "pencil")
-                    .font(.body)
-                    .foregroundStyle(.blue)
-                    .padding(8)
-            }
-            .buttonStyle(.borderless)
-            .accessibilityLabel("Edit photo text")
-
-            Spacer(minLength: 0)
-
-            if selectionMode {
-                Image(
-                    systemName: selectedForDeletion.contains(photo.id)
-                        ? "checkmark.circle.fill"
-                        : "circle"
-                )
-                .font(.title2)
-                .foregroundStyle(.blue)
-            }
-        }
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if selectionMode {
-                toggleDeletionSelection(photo)
-            }
-        }
-        .swipeActions {
-            Button(role: .destructive) {
-                deletePhoto(photo)
-            } label: {
-                Label("Delete", systemImage: "trash")
-            }
-        }
-    }
+    
 
     // MARK: - Import Photos
 
     @MainActor
-    private func importPhotos(_ items: [PhotosPickerItem]) async {
-        isImporting = true
+      private func importPhotos(_ items: [PhotosPickerItem]) async {
+          isImporting = true
+          defer {
+              isImporting = false
+              selectedItems = []
+          }
 
-        defer {
-            isImporting = false
-            selectedItems = []
-        }
-
-        for item in items {
-            do {
-                guard let data = try await item.loadTransferable(
-                    type: Data.self
-                ) else {
-                    importError = "The selected photo could not be loaded."
-                    continue
-                }
-
-                guard UIImage(data: data) != nil else {
-                    importError = "The selected file is not a valid image."
-                    continue
-                }
-
-                let record = PhotoRecord(
-                    imageData: data,
-                    customText: "None"
-                )
-
-                modelContext.insert(record)
-                try modelContext.save()
-
-            } catch {
-                importError =
-                    "Photo import failed: \(error.localizedDescription)"
-            }
-        }
-    }
+          if let error = await PhotoLibraryService.importPhotos(items, into: modelContext) {
+              importError = error
+          }
+      }
 
     // MARK: - Delete Photos
 
@@ -374,33 +208,23 @@ struct ContentView: View {
     }
 
     private func deletePhoto(_ photo: PhotoRecord) {
-        modelContext.delete(photo)
-
-        do {
-            try modelContext.save()
-            selectedForDeletion.remove(photo.id)
-        } catch {
-            importError =
-                "Could not delete photo: \(error.localizedDescription)"
-        }
+            do {
+                try PhotoLibraryService.deletePhoto(photo, from: modelContext)
+                selectedForDeletion.remove(photo.id)
+            } catch {
+                importError = "Could not delete photo: \(error.localizedDescription)"
+            }
     }
 
     private func deleteSelectedPhotos() {
-        let selected = photos.filter {
-            selectedForDeletion.contains($0.id)
-        }
+            let selected = photos.filter { selectedForDeletion.contains($0.id) }
 
-        for photo in selected {
-            modelContext.delete(photo)
-        }
-
-        do {
-            try modelContext.save()
-            selectedForDeletion.removeAll()
-            selectionMode = false
-        } catch {
-            importError =
-                "Could not delete selected photos: \(error.localizedDescription)"
-        }
+            do {
+                try PhotoLibraryService.deletePhotos(selected, from: modelContext)
+                selectedForDeletion.removeAll()
+                selectionMode = false
+            } catch {
+                importError = "Could not delete selected photos: \(error.localizedDescription)"
+            }
     }
 }
