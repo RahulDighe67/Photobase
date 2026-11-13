@@ -24,11 +24,11 @@ struct ContentView: View {
     // storage key is "photoTextPresetsJSON"
     // @AppStorage store a String containing JSON.
     // An array of strings is serialized into a JSON
-    @AppStorage("photoTextPresetsJSON")
+    //@AppStorage("photoTextPresetsJSON")
     
     // Intialize default values
-    private var presetsJSON =
-        "[\"None\",\"Vacation Photo\",\"Grocery List\",\"Games\"]"
+    //private var presetsJSON =
+    //    "[\"None\",\"Vacation Photo\",\"Grocery List\",\"Games\"]"
 
     @State private var searchText = ""
     @State private var selectedItems: [PhotosPickerItem] = []
@@ -45,10 +45,13 @@ struct ContentView: View {
 
     @State private var isImporting = false
     @State private var importError: String?
+    
+    
+    @State private var presetModel = PhotoTextPresetModel()
 
-    private var presets: [String] {
-        PhotoTextPresetModel.decodePresets(from: presetsJSON)
-    }
+   // private var presets: [String] {
+   //     PhotoTextPresetModel.decodePresets(from: AppConstants.presetsJSON)
+   // }
     
     private var filteredPhotos: [PhotoRecord] {
         guard !searchText.isEmpty else {
@@ -137,7 +140,8 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showingSettings) {
                 NavigationStack {
-                    SettingsView()
+                    // Pass singleton model referemce to the sheet
+                    SettingsView(presetModel: presetModel)
                 }
             }
             .sheet(item: $editingPhoto) { photo in
@@ -148,7 +152,7 @@ struct ContentView: View {
                                 "Photo Text",
                                 selection: $editedText
                             ) {
-                                ForEach(presets, id: \.self) { preset in
+                                ForEach(presetModel.presets, id: \.self) { preset in
                                     Text(preset).tag(preset)
                                 }
                             }

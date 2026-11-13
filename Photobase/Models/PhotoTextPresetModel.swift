@@ -6,8 +6,10 @@
 //
 
 import SwiftUI
+import Observation
 
-struct PhotoTextPresetModel {
+@Observable
+final class PhotoTextPresetModel {
 
     // MARK: - Properties
 
@@ -16,12 +18,14 @@ struct PhotoTextPresetModel {
 
     // The array contains the default presets used when the application has no previously
     // saved preset data
+    /*
     private let defaultPresets = [
         "None",
         "Vacation Photo",
         "Grocery List",
         "Games"
     ]
+     */
 
     // Presets currently available
     // Allow setting the property
@@ -52,7 +56,7 @@ struct PhotoTextPresetModel {
             presets = values
         } else {
             // Use the default array if it fails
-            presets = defaultPresets
+            presets = AppConstants.presets
         }
     }
 
@@ -61,7 +65,7 @@ struct PhotoTextPresetModel {
     // This function adds a new preset
     // it reads the user's input text, removes spaces and newline characters
     // from the beginning and end.
-    mutating func addPreset(_ newPreset: String) {
+    func addPreset(_ newPreset: String) {
 
         let value = newPreset.trimmingCharacters(
             in: .whitespacesAndNewlines
@@ -85,7 +89,7 @@ struct PhotoTextPresetModel {
     // MARK: - Delete Preset
 
     // It allows users to delete presets from the list.
-    mutating func deletePresets(at offsets: IndexSet) {
+    func deletePresets(at offsets: IndexSet) {
 
         presets.remove(atOffsets: offsets)
 
@@ -110,7 +114,8 @@ struct PhotoTextPresetModel {
 
     // MARK: - Decode Presets
     // returns a swift array of presets from JSON string
-    static func decodePresets(from json: String) -> [String] {
+    /*
+    static func decodePresets1(from json: String) -> [String] {
         
         guard let data = json.data(using: .utf8),
               let values = try? JSONDecoder().decode(
@@ -127,4 +132,5 @@ struct PhotoTextPresetModel {
 
         return values
     }
+     */
 }

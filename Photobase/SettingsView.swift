@@ -22,7 +22,7 @@ struct SettingsView: View {
 
     // Model owns the preset data
     // The model manages the array of preset strings.
-    @State private var presetModel = PhotoTextPresetModel()
+    let presetModel: PhotoTextPresetModel
 
     // Temporary user input
     // This property stores what the user types into the TextField.
