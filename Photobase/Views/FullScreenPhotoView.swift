@@ -18,7 +18,9 @@ struct FullScreenPhotoView: View {
             Color.black
                 .ignoresSafeArea()
 
-            if let image = UIImage(data: photo.imageData) {
+            if let image = PhotoStorage.loadImage(
+                named: photo.imageFileName
+            ) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()

@@ -12,16 +12,24 @@ import SwiftData
 @Model
 final class PhotoRecord {
     var id: UUID
-    var imageData: Data
+    
+    // The image itself is stored in the app's file system.
+    // SwiftData stores only the filename needed to retrieve it.
+    var imageFileName: String
+
+    
+    //var imageData: Data
     var customText: String
     var dateAdded: Date
 
     init(
-        imageData: Data,
+        //imageData: Data,
+        imageFileName: String,
         customText: String = "None"
     ) {
         self.id = UUID()
-        self.imageData = imageData
+        self.imageFileName = imageFileName
+        //self.imageData = imageData
         self.customText = customText
         self.dateAdded = Date()
     }

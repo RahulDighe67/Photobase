@@ -7,7 +7,7 @@
 
 
 import SwiftUI
-import UIKit
+//import UIKit
 
 struct PhotoRowView: View {
     let photo: PhotoRecord
@@ -24,7 +24,9 @@ struct PhotoRowView: View {
             // Tap the thumbnail to open the full-screen viewer.
             Button(action: onViewFullScreen) {
                 Group {
-                    if let image = UIImage(data: photo.imageData) {
+                    if let image = PhotoStorage.loadImage(
+                        named: photo.imageFileName
+                    ) {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFill()
