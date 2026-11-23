@@ -67,4 +67,29 @@ Care will be taken to ensure that Model and View code will never communicate wit
 The View Controller will hold direct references to both Model and View. However, the View has the ability to indirectly talk to the View Controller using delegation or a target action call. When using the delegation pattern, the controller will implement multiple delegate protocols. The view will hold a delegate property to notify the controller of various actions.
 
 
+## Design Overview
+- Photobase follows a component-based SwiftUI architecture.
+
+- SwiftUI builds the user interface and manages presentation.
+
+- SwiftData persists photo metadata.
+
+- PhotoStorage manages image files.
+
+- PhotoLibraryService coordinates photo import and deletion.
+
+- PhotoRecord represents persistent photo metadata.
+
+- PhotoTextPresetModel manages observable preset values.
+
+- UserDefaults persists preset configuration.
+
+- Closures allow child views to communicate user actions to their parent.
+
+- Property wrappers connect state, environment values, bindings, and persistent models.
+
+- Async/await and error handling support photo importing and storage operations.
+
+The result is an application in which the user interface, data model, service operations, and storage mechanisms are separated into components.
+
 
