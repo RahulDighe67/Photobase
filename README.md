@@ -93,3 +93,34 @@ The View Controller will hold direct references to both Model and View. However,
 The result is an application in which the user interface, data model, service operations, and storage mechanisms are separated into components.
 
 
+## Settings Data flow
+```
+┌──────────────────────────────────────────────┐
+│                 SettingsView                 │
+│                                              │
+│       User enters a preset in the TextField  │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│             PhotoTextPresetModel             │
+│                                              │
+│     Validates input and updates the          │
+│                presets array                 │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                 JSONEncoder                  │
+│                                              │
+│           Converts the array into JSON       │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                 UserDefaults                 │
+│                                              │
+│   Stores the JSON string using the key:      │
+│          photoTextPresetsJSON                │
+└──────────────────────────────────────────────┘
+```
