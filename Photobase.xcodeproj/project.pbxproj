@@ -6,11 +6,27 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		B71BD7FC30BA0B32003F26F1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B793676D307C64E50033573C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7936774307C64E50033573C;
+			remoteInfo = Photobase;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		B71BD7F830BA0B32003F26F1 /* PhotobaseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotobaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7936775307C64E50033573C /* Photobase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Photobase.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		B71BD7F930BA0B32003F26F1 /* PhotobaseTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PhotobaseTests;
+			sourceTree = "<group>";
+		};
 		B7936777307C64E50033573C /* Photobase */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Photobase;
@@ -19,6 +35,11 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		B71BD7F530BA0B32003F26F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 		B7936772307C64E50033573C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -31,6 +52,7 @@
 			isa = PBXGroup;
 			children = (
 				B7936777307C64E50033573C /* Photobase */,
+				B71BD7F930BA0B32003F26F1 /* PhotobaseTests */,
 				B7936776307C64E50033573C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -39,6 +61,7 @@
 			isa = PBXGroup;
 			children = (
 				B7936775307C64E50033573C /* Photobase.app */,
+				B71BD7F830BA0B32003F26F1 /* PhotobaseTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -46,6 +69,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B71BD7F730BA0B32003F26F1 /* PhotobaseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71BD80030BA0B32003F26F1 /* Build configuration list for PBXNativeTarget "PhotobaseTests" */;
+			buildPhases = (
+				B71BD7F430BA0B32003F26F1 /* Sources */,
+				B71BD7F530BA0B32003F26F1 /* Frameworks */,
+				B71BD7F630BA0B32003F26F1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B71BD7FD30BA0B32003F26F1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B71BD7F930BA0B32003F26F1 /* PhotobaseTests */,
+			);
+			name = PhotobaseTests;
+			productName = PhotobaseTests;
+			productReference = B71BD7F830BA0B32003F26F1 /* PhotobaseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		B7936774307C64E50033573C /* Photobase */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B7936780307C64E60033573C /* Build configuration list for PBXNativeTarget "Photobase" */;
@@ -71,9 +115,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2710;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					B71BD7F730BA0B32003F26F1 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = B7936774307C64E50033573C;
+					};
 					B7936774307C64E50033573C = {
 						CreatedOnToolsVersion = 27.0;
 					};
@@ -94,11 +142,17 @@
 			projectRoot = "";
 			targets = (
 				B7936774307C64E50033573C /* Photobase */,
+				B71BD7F730BA0B32003F26F1 /* PhotobaseTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		B71BD7F630BA0B32003F26F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 		B7936773307C64E50033573C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
@@ -107,6 +161,11 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		B71BD7F430BA0B32003F26F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 		B7936771307C64E50033573C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -114,7 +173,55 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		B71BD7FD30BA0B32003F26F1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7936774307C64E50033573C /* Photobase */;
+			targetProxy = B71BD7FC30BA0B32003F26F1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		B71BD7FE30BA0B32003F26F1 /* Debug configuration for PBXNativeTarget "PhotobaseTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "hometech-services.PhotobaseTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Photobase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Photobase";
+			};
+			name = Debug;
+		};
+		B71BD7FF30BA0B32003F26F1 /* Release configuration for PBXNativeTarget "PhotobaseTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "hometech-services.PhotobaseTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Photobase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Photobase";
+			};
+			name = Release;
+		};
 		B793677E307C64E60033573C /* Debug configuration for PBXProject "Photobase" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -299,6 +406,14 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		B71BD80030BA0B32003F26F1 /* Build configuration list for PBXNativeTarget "PhotobaseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71BD7FE30BA0B32003F26F1 /* Debug configuration for PBXNativeTarget "PhotobaseTests" */,
+				B71BD7FF30BA0B32003F26F1 /* Release configuration for PBXNativeTarget "PhotobaseTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
 		B7936770307C64E50033573C /* Build configuration list for PBXProject "Photobase" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
