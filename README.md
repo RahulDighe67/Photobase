@@ -124,3 +124,75 @@ The result is an application in which the user interface, data model, service op
 │          photoTextPresetsJSON                │
 └──────────────────────────────────────────────┘
 ```
+
+## Import Photos Data flow
+```
+┌──────────────────────────────────────────────┐
+│                    User                      │
+│                                              │
+│             Selects photos                   │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│             PhotosPicker                     │
+│                (ContentView)                 │
+│                                              │
+│          User selects photos                 │
+└──────────────────────────────────────────────┘
+                       |
+                       | selectedItems changes
+                       v
+┌──────────────────────────────────────────────┐
+│                 .onChange                    │
+│                                              │
+│             Detects selection                │
+│                Creates Task                  │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                 ContentView                  │
+│                importPhotos()                │
+│                                              │
+│       Calls the asynchronous service         │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│            PhotoLibraryService               │
+│               importPhotos()                 │
+│                                              │
+│          Loads and validates image           │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│               PhotoStorage                   │
+│             saveImageData()                  │
+│                                              │
+│        Writes image data to file system      │
+│             Returns filename                 │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                PhotoRecord                   │
+│                                              │
+│       Stores filename and photo metadata     │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                ModelContext                  │
+│                                              │
+│          insert(record) and save()           │
+└──────────────────────────────────────────────┘
+                       |
+                       v
+┌──────────────────────────────────────────────┐
+│                  SwiftData                   │
+│                                              │
+│          Persists PhotoRecord metadata       │
+└──────────────────────────────────────────────┘
+```
