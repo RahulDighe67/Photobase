@@ -76,7 +76,7 @@ The View Controller will hold direct references to both Model and View. However,
 
 - PhotoStorage manages image files.
 
-- PhotoLibraryService coordinates photo import and deletion.
+- PhotoLibraryController coordinates photo import and deletion.
 
 - PhotoRecord represents persistent photo metadata.
 
@@ -160,7 +160,7 @@ The result is an application in which the user interface, data model, service op
                        |
                        v
 ┌──────────────────────────────────────────────┐
-│            PhotoLibraryService               │
+│            PhotoLibraryController            │
 │               importPhotos()                 │
 │                                              │
 │          Loads and validates image           │

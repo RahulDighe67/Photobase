@@ -470,7 +470,7 @@ struct ContentView: View {
         // and save them.
         //
         // The service returns an optional error message.
-        if let error = await PhotoLibraryService.importPhotos(
+        if let error = await PhotoLibraryController.importPhotos(
             items,
             into: modelContext
         ) {
@@ -515,7 +515,7 @@ struct ContentView: View {
             // Ask PhotoLibraryService to delete the photo.
             // Pass the SwiftData ModelContext.
             // The service handles the SwiftData record and image file.
-            try PhotoLibraryService.deletePhoto(
+            try PhotoLibraryController.deletePhoto(
                 photo,
                 from: modelContext
             )
@@ -548,7 +548,7 @@ struct ContentView: View {
 
             // Ask PhotoLibraryService to delete all selected photos.
             // The service receives the selected records and ModelContext.
-            try PhotoLibraryService.deletePhotos(
+            try PhotoLibraryController.deletePhotos(
                 selected,
                 from: modelContext
             )

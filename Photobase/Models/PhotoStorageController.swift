@@ -1,5 +1,5 @@
 //
-//  PhotoStorageHelper.swift
+//  PhotoStorageController.swift
 //  Photobase
 //
 //  Created by Rahul on 11/13/26.

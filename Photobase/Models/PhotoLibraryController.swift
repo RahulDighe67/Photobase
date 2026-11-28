@@ -1,5 +1,5 @@
 //
-//  PhotoLibraryService.swift
+//  PhotoLibraryController.swift
 //  Photobase
 //
 //  Created by Rahul on 11/12/26.
@@ -18,7 +18,7 @@ import UIKit            // Provides UIImage so we can validate image data.
 // Keeps this service's operations on the main actor.
 // This is appropriate here because the service interacts with the SwiftData model context
 // supplied by the UI and updates model objects used by SwiftUI.
-enum PhotoLibraryService {
+enum PhotoLibraryController {
 
     // MARK: - Import Photos
 
