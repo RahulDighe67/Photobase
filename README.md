@@ -92,6 +92,12 @@ The View Controller will hold direct references to both Model and View. However,
 
 The result is an application in which the user interface, data model, service operations, and storage mechanisms are separated into components.
 
+## Test Cases
+Test cases where created in a test target called "PhotobaseTests". Test cases focus on models :
+1. PhotoRecord
+2. PhotoTextPresetModel
+3. PhotoStorageController
+4. PhtoLibraryController
 
 ## Settings Data flow
 ```
