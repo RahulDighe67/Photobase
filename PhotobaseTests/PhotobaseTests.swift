@@ -44,6 +44,8 @@ struct PhotobaseTests {
         )
     }
 
+    // MARK: - PhotoRecord Tests
+    
     // MARK: - Test Default Values
 
     @Test func defaultPhotoRecord() async throws {
