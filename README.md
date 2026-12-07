@@ -46,7 +46,7 @@ Photobase app provides selective addition of photos from the user's iPhone photo
 <img width="330" height="659" alt="RemovePhotoFromPhotoapp" src="https://github.com/user-attachments/assets/28e4392e-c6f1-493c-9345-3c250b771a09" />
 
 ## Architectural Principles
-The IOS app should follow the clear separation of concerns principles, separating code into clear modules. Model View Controller (MVC) design with the delegation pattern is a popular approach in Swift applications and will be used.
+The IOS app should follow the clear separation of concerns principles, separating code into clear modules. Model View Controller (MVC) design with the delegation pattern or using closures is a popular approach in Swift applications and will be used.
 
 ### Use of optionals: 
 All User input will be checked using the Swift optional mechanism, which will help prevent runtime errors and catch them at compile time. Wherever appropriate, optional containers will be unwrapped using either "If let", "Guard let", or "switch case" statements. 
@@ -64,7 +64,7 @@ All application data will be in a model with necessary functions to operate on t
 Care will be taken to ensure that Model and View code will never communicate with each other to maximize reuse for both model and view.
 
 ### View controller design:
-The View Controller will hold direct references to both Model and View. However, the View has the ability to indirectly talk to the View Controller using delegation or a target action call. When using the delegation pattern, the controller will implement multiple delegate protocols. The view will hold a delegate property to notify the controller of various actions.
+In Photobase, ContentView acts as the central coordinator between the Model and the View components. It interacts directly with the PhotoRecord model and manages the different SwiftUI views, such as PhotoRowView, EditPhotoTextView, and FullScreenPhotoView. The child views communicate user actions back to ContentView through SwiftUI mechanisms such as closures, bindings, and state updates. For example, when a user edits a photo's custom text in EditPhotoTextView, the updated text can be passed back to ContentView through a closure. Similarly, ContentView manages photo selection, deletion, and updates to the SwiftData model through modelContext.
 
 
 ## Design Overview
